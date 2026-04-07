@@ -1,5 +1,7 @@
 # Fault Detection & Equipment Health Monitor
 
+[![Tests](https://github.com/Hassankusow/equipment-health-monitor/actions/workflows/tests.yml/badge.svg)](https://github.com/Hassankusow/equipment-health-monitor/actions/workflows/tests.yml)
+
 Equipment log parsing and health monitoring system for semiconductor fab tools. Ingests raw log files, stores structured events in SQLite, computes MTBF/MTTR metrics via SQL, and detects early equipment degradation using rolling anomaly detection.
 
 ---
