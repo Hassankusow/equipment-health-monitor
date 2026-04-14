@@ -71,7 +71,15 @@ def generate_mock_logs(filepath: str, n_events: int = 500):
             msg = "Process complete"
 
         # Attach a simulated sensor parameter value for PROCESS events
-        param = f" PARAM:{rng.uniform(9.5, 10.5):.3f}" if event_type == "PROCESS" else ""
+        # ~8% of readings are injected anomalies (spikes/drops) to simulate real degradation
+        if event_type == "PROCESS":
+            if rng.random() < 0.08:
+                spike = rng.choice([rng.uniform(12.5, 14.5), rng.uniform(6.0, 8.0)])
+                param = f" PARAM:{spike:.3f}"
+            else:
+                param = f" PARAM:{rng.uniform(9.5, 10.5):.3f}"
+        else:
+            param = ""
         ts = dt.strftime("%Y-%m-%d %H:%M:%S")
         lines.append(f'{ts} TOOL:{tool} EVENT:{event_type} CODE:{code} MSG:"{msg}"{param}')
 
